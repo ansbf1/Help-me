@@ -58,7 +58,7 @@ class MainActivity : ComponentActivity() {
                         val entry = zip.nextEntry ?: break
                         val safeName = entry.fileName.replace('\\', '/')
                         val parts = safeName.split('/').filter { it.isNotBlank() && it != "." && it != ".." }
-                        if (parts.isEmpty()) { zip.closeEntry(); continue }
+                        if (parts.isEmpty()) { continue }
                         var folder = root
                         for (part in parts.dropLast(1)) {
                             folder = folder.findFile(part) ?: folder.createDirectory(part) ?: throw IllegalStateException("تعذر إنشاء مجلد: $part")
@@ -79,7 +79,6 @@ class MainActivity : ComponentActivity() {
                             }
                             count++
                         }
-                        zip.closeEntry()
                     }
                 }
             }
