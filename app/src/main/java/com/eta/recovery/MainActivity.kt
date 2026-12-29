@@ -107,7 +107,7 @@ class MainActivity : ComponentActivity() {
                     val buffer = ByteArray(32 * 1024)
                     while (true) {
                         val entry = zip.nextEntry ?: break
-                        val parts = entry.fileName.replace('\\\\', '/').split('/').filter { it.isNotBlank() && it != "." && it != ".." }
+                        val parts = entry.fileName.replace('\\', '/').split('/').filter { it.isNotBlank() && it != "." && it != ".." }
                         if (parts.isEmpty()) continue
                         var folder = root
                         for (part in parts.dropLast(1)) {
