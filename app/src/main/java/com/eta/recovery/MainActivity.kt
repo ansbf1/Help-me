@@ -410,7 +410,7 @@ private fun drainEntry(zip: ZipInputStream): Long {
 }
 
 private fun safeEntryName(name: String): String? {
-    val normalized = name.replace('\\\\', '/')
+    val normalized = name.replace('\\', '/')
     if (normalized.startsWith("/") || normalized.contains(":")) return null
     val parts = normalized.split('/')
     if (parts.any { it == ".." || it.isBlank() }) return null
