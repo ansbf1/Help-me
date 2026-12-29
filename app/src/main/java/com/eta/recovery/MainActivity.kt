@@ -102,7 +102,7 @@ private fun RecoveryScreen(
                             }
                         }
                     }
-                    Pair(names, if (extract) "اكتمل الاستخراج: " + names.size + " ملف." else "اكتمل فحص القراءة: " + names.size + " ملف.")
+                    Pair<List<String>, String>(names, if (extract) "اكتمل الاستخراج: " + names.size + " ملف." else "اكتمل فحص القراءة: " + names.size + " ملف.")
                 } catch (e: Exception) {
                     Pair(emptyList(), "تعذرت العملية: " + (e.message ?: "أرشيف غير صالح أو مشفر أو تالف") + ".")
                 }
@@ -148,7 +148,7 @@ private fun RecoveryScreen(
             if (entries.isNotEmpty()) {
                 Text("الملفات (" + entries.size + ")", style = MaterialTheme.typography.titleMedium)
                 LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                    items(entries) { name -> Text("• " + name, style = MaterialTheme.typography.bodySmall) }
+                    items<String>(entries) { name -> Text("• " + name, style = MaterialTheme.typography.bodySmall) }
                 }
             } else Spacer(Modifier.weight(1f))
             Text(
@@ -166,7 +166,7 @@ private fun drainEntry(zip: ZipInputStream) {
 }
 
 private fun safeEntryName(name: String): String? {
-    val normalized = name.replace('\\\\', '/')
+    val normalized = name.replace('\\', '/')
     if (normalized.startsWith("/") || normalized.contains(":")) return null
     val parts = normalized.split('/')
     if (parts.any { it == ".." || it.isBlank() }) return null
